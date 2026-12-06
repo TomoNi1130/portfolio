@@ -1,55 +1,66 @@
-function App() {
-  return (
-    <div className="mx-auto w-[calc(100%_-_2rem)] max-w-3xl py-12">
-      <header className="pb-6">
-        <h1 className="my-[0.67em] text-[2rem] leading-[1.4] font-bold">
-          名前
-        </h1>
-        <p className="my-4">所属・学年</p>
-        <p className="my-4">取り組んでいることを簡潔に記入。</p>
-      </header>
+import { useEffect, useSyncExternalStore } from 'react'
+import Intro from './intro'
+import { projects } from './projects'
+import type { Project, Visual } from './projects'
 
-      <main className="mt-8 border-t border-[#ddd] pt-6">
-        <section aria-labelledby="projects-heading">
-          <h2
-            id="projects-heading"
-            className="my-[0.83em] text-xl leading-[1.4] font-bold"
-          >
-            開発記録
-          </h2>
-
-          {/* 制作物が増えたら article を複製する。 */}
-          <article className="[&+article]:mt-8">
-            <h3 className="my-[1em] text-[1.1rem] leading-[1.4] font-bold">
-              制作物・活動の名前
-            </h3>
-            <dl className="my-4">
-              <div className="my-2 grid grid-cols-[5em_minmax(0,1fr)] gap-4">
-                <dt className="text-[#555]">期間</dt>
-                <dd>年月〜年月</dd>
-              </div>
-              <div className="my-2 grid grid-cols-[5em_minmax(0,1fr)] gap-4">
-                <dt className="text-[#555]">担当</dt>
-                <dd>自分が担当した範囲</dd>
-              </div>
-              <div className="my-2 grid grid-cols-[5em_minmax(0,1fr)] gap-4">
-                <dt className="text-[#555]">使用技術</dt>
-                <dd>言語・マイコン・ツールなど</dd>
-              </div>
-            </dl>
-            <p className="my-4">何を作り、どのように実装したかを記入。</p>
-          </article>
-        </section>
-      </main>
-
-      <footer className="mt-8 border-t border-[#ddd] pt-6 pb-6">
-        <h2 className="my-[0.83em] text-xl leading-[1.4] font-bold">
-          連絡先・リンク
-        </h2>
-        <p className="my-4">公開したい連絡先やGitHubのリンクを記入。</p>
-      </footer>
-    </div>
-  );
+const subscribe = (callback: () => void) => {
+  window.addEventListener('hashchange', callback)
+  return () => window.removeEventListener('hashchange', callback)
 }
+const snapshot = () => window.location.hash
 
-export default App;
+function Photo({ visual, label, image, large = false }: { visual: Visual; label: string; image?: string; large?: boolean }) {
+  if (image) return <div className={`photo actual-photo ${large ? 'photo-large' : ''}`}><img src={image} alt={label} loading={large ? 'eager' : 'lazy'} /></div>
+  return <div className={`photo photo-${visual} ${large ? 'photo-large' : ''}`}>
+    <span className="photo-top">PHOTO PLACEHOLDER <span>写真差し替え予定</span></span>
+    <svg className="photo-drawing" viewBox="0 0 500 300" fill="none" aria-hidden="true">
+      {visual === 'robot' && <g stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="M110 192 250 116 391 191 250 270Z" /><path d="M110 192v-38l140-76 141 75v38M250 232v38M110 154l140 78 141-79M250 78v154" /><path d="m166 123 84-45 83 45v-56l-83-45-84 45v56Z" /><path d="m166 67 84 45 83-45M250 112v64" /><ellipse cx="143" cy="208" rx="14" ry="23" transform="rotate(-28 143 208)" /><ellipse cx="357" cy="209" rx="14" ry="23" transform="rotate(28 357 209)" /><path strokeDasharray="4 7" d="M65 259h116m138 0h116M250 5v15" /></g>}
+      {visual === 'navigation' && <g stroke="currentColor" strokeWidth="1.5"><rect x="90" y="36" width="320" height="225" rx="3" /><path strokeDasharray="4 7" d="M120 80h260M120 220h260M145 60v180M355 60v180" /><path d="M145 220h48c45 0 24-83 81-83h81V80" strokeWidth="3" /><circle cx="145" cy="220" r="9" /><circle cx="355" cy="80" r="9" /><circle cx="274" cy="137" r="28" strokeDasharray="3 5" /></g>}
+      {visual === 'sensor' && <g stroke="currentColor" strokeWidth="1.5"><path d="M250 228V73m0 155L120 104m130 124L380 104m-130 124L85 184m165 44 165-44" opacity=".4" /><path d="M105 190v-84h284v84" strokeWidth="3" /><circle cx="250" cy="228" r="18" /><circle cx="250" cy="228" r="6" /><path d="M174 240a80 80 0 0 1 152 0" />{[120, 150, 180, 210, 240, 270, 300, 330, 360, 387].map((x, i) => <circle key={x} cx={x} cy={99 + i % 3 * 7} r="3" fill="currentColor" stroke="none" />)}</g>}
+      {visual === 'software' && <g stroke="currentColor" strokeWidth="1.5"><rect x="82" y="46" width="336" height="210" rx="5" /><path d="M82 78h336M145 78v178M82 233h336" /><path d="m199 121-18 18 18 18m63-36 18 18-18 18m-30-49-17 62M180 194h90m-90 15h149M98 98h28m-28 16h20m-20 16h28" /><rect x="300" y="108" width="96" height="66" rx="3" /><path d="m313 130 8 8-8 8m17 0h16" /></g>}
+      {visual === 'task' && <g stroke="currentColor" strokeWidth="1.5"><rect x="108" y="41" width="284" height="218" rx="5" /><path d="M108 85h284M132 64h100" />{[113, 163, 213].map((y, i) => <g key={y}><rect x="132" y={y} width="18" height="18" rx="3" /><path d={`M170 ${y + 3}h${i === 1 ? 144 : 110}M170 ${y + 16}h75`} />{i === 0 && <path d={`m136 ${y + 8} 4 4 7-8`} />}</g>)}</g>}
+    </svg>
+    <div className="photo-bottom"><span>{label}</span><span className="photo-mark">＋</span></div>
+  </div>
+}
+function Card({ project, featured = false }: { project: Project; featured?: boolean }) {
+  return <a className={`project-card ${featured ? 'featured' : ''}`} href={`#/projects/${project.id}`}>
+    <Photo visual={project.visual} image={project.cover} label={project.kind === 'robot' ? 'ロボット全体・競技中の写真' : 'アプリのスクリーンショット'} large={featured} />
+    <div className="project-info"><div><span className="project-year">{project.year} / {project.kind === 'robot' ? 'ROBOCON' : 'SOFTWARE'}</span><h3>{project.title}</h3><p>{project.role}</p></div><span className="project-result">{project.result}</span></div>
+  </a>
+}
+function Home() {
+  return <main id="main"><Intro />
+    <section id="robotics" className="works-section"><div className="section-heading"><h2>ロボコン活動<span>Robotics</span></h2><span className="section-note">2025 — 2026</span></div><Card project={projects[0]} featured /><div className="projects-grid">{projects.filter(p => p.kind === 'robot').slice(1).map(p => <Card key={p.id} project={p} />)}</div></section>
+    <section id="software" className="works-section"><div className="section-heading"><h2>開発ツール・アプリ<span>Software</span></h2></div><div className="projects-grid">{projects.filter(p => p.kind === 'software').map(p => <Card key={p.id} project={p} />)}</div></section>
+    <section id="about" className="about-section"><div><span className="eyebrow">ABOUT</span><h2>Nishihori Tomoki</h2></div><div><p>大阪公立大学工業高等専門学校<br />知能情報コース・3年</p><p>ロボットの制御と自律移動に取り組んでいます。<br />第二回ディスコロボコンに出場予定です。</p><a className="text-link" href="https://github.com/TomoNi1130" target="_blank" rel="noreferrer">GitHub / TomoNi1130</a></div></section>
+  </main>
+}
+function Detail({ project }: { project: Project }) {
+  return <main id="main" className="detail-page"><a href={project.kind === 'robot' ? '#robotics' : '#software'} className="back-link">一覧に戻る</a>
+    <header className="detail-heading"><span className="eyebrow">{project.year} / {project.kind === 'robot' ? 'ROBOCON' : 'SOFTWARE'}</span><h1>{project.title}</h1></header>
+    <Photo visual={project.visual} image={project.cover} label={project.kind === 'robot' ? 'ロボット全体・競技中の写真' : 'アプリのスクリーンショット'} large />
+    <dl className="project-facts"><div><dt>自分の担当</dt><dd>{project.role}</dd></div><div><dt>{project.kind === 'robot' ? 'チームの大会結果・取り組み' : '状態'}</dt><dd>{project.result}</dd></div><div><dt>技術・手法</dt><dd>{project.tags.join(' / ')}</dd></div></dl>
+    <div className="photo-story">{project.stories.map((story, i) => <figure className={`story-item ${i % 2 ? 'story-reverse' : ''}`} key={story.title}><Photo visual={story.visual} image={story.image} label={story.label} /><figcaption><h2>{story.title}</h2><p>{story.caption}</p></figcaption></figure>)}</div>
+    {project.link && <a className="repository-link" href={project.link} target="_blank" rel="noreferrer">GitHubでプロジェクトを見る</a>}
+    <section className="related-section"><div className="section-heading"><h2>ほかの活動<span>More projects</span></h2></div><div className="projects-grid">{projects.filter(p => p.kind === project.kind && p.id !== project.id).slice(0, 2).map(p => <Card key={p.id} project={p} />)}</div></section>
+  </main>
+}
+function App() {
+  const hash = useSyncExternalStore(subscribe, snapshot)
+  const id = hash.startsWith('#/projects/') ? hash.slice(11) : null
+  const project = projects.find(p => p.id === id)
+  useEffect(() => {
+    document.title = project ? `${project.title} | Nishihori Tomoki` : 'Nishihori Tomoki — Robotics & Control'
+    const frame = requestAnimationFrame(() => {
+      const anchor = !id && hash && hash !== '#/' ? document.getElementById(hash.slice(1)) : null
+      if (anchor) anchor.scrollIntoView()
+      else window.scrollTo(0, 0)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [hash, id, project])
+  return <><a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); const main = document.getElementById('main'); main?.setAttribute('tabindex', '-1'); main?.focus(); }}>本文へ移動</a><div className="site-shell"><header className="site-header"><a className="wordmark" href="#/" aria-label="Nishihori Tomoki ホーム">Nishihori Tomoki<span>Portfolio</span></a><nav aria-label="メインナビゲーション"><a href="#robotics">ロボコン</a><a href="#software">開発</a><a href="#about">自己紹介</a><a className="github-nav" href="https://github.com/TomoNi1130" target="_blank" rel="noreferrer">GitHub</a></nav></header>
+    {id && !project ? <main id="main" className="not-found"><h1>ページが見つかりません</h1><a href="#/">トップページへ戻る</a></main> : project ? <Detail project={project} /> : <Home />}
+    <footer className="site-footer"><a href="#/">Nishihori Tomoki</a><span>Robotics & Control</span><a href="https://github.com/TomoNi1130" target="_blank" rel="noreferrer">GitHub</a></footer></div></>
+}
+export default App
