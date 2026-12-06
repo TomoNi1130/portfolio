@@ -1,12 +1,12 @@
 export type Visual = 'robot' | 'navigation' | 'sensor' | 'software' | 'task'
-type Story = { title: string; caption: string; label: string; visual: Visual; image?: string }
-export type Project = { id: string; year: string; kind: 'robot' | 'software'; title: string; role: string; result: string; visual: Visual; cover?: string; tags: string[]; stories: Story[]; link?: string }
+type Story = { title: string; caption: string; label: string; visual: Visual; image?: string; video?: string; poster?: string; wide?: boolean; fit?: 'cover' | 'contain'; flipVertical?: boolean }
+export type Project = { id: string; year: string; kind: 'robot' | 'software'; title: string; role: string; result: string; visual: Visual; cover?: string; coverPortrait?: boolean; tags: string[]; stories: Story[]; link?: string }
 // 写真の置き場所とファイル名は public/images/README.md を参照。
 export const projects: Project[] = [
-  { id: 'kosen-2026', cover: '/images/kosen-2026/cover.jpg', year: '2026', kind: 'robot', title: '高専ロボコン 2026', role: '発射機構の制御・スタートゾーンへの自動帰還', result: '全国大会優勝', visual: 'robot', tags: ['S字速度プロファイル', 'LiDAR', 'RANSAC'], stories: [
-    { title: '雑巾の変形に、制御で向き合う。', image: '/images/kosen-2026/launch.jpg', label: '発射機構・発射中の写真', visual: 'robot', caption: '加速中に雑巾が変形し、狙いどおりに飛ばない課題がありました。S字速度プロファイルを実装し、加速度の変化をなめらかにしました。' },
-    { title: '春の課題から、自己位置推定を見直す。', image: '/images/kosen-2026/localization.jpg', label: 'LiDARの搭載部分・推定結果の画像', visual: 'sensor', caption: '春ロボコンでの反省を踏まえ、RANSACを用いたシンプルな推定処理を自作。精度とリアルタイム性の両立に取り組みました。' },
-    { title: 'スタートゾーンへ、自動で帰る。', image: '/images/kosen-2026/return.jpg', label: '帰還動作の連続写真・走行動画', visual: 'navigation', caption: '最終的に2.0m/sでの自動帰還を実現しました。発射制御と自動帰還を担当し、チームは全国大会で優勝しました。' },
+  { id: 'kosen-2026', cover: '/images/kosen-2026/2026ロボット.jpg', coverPortrait: true, year: '2026', kind: 'robot', title: '高専ロボコン 2026', role: '発射機構の制御・スタートゾーンへの自動帰還', result: '全国大会優勝', visual: 'robot', tags: ['S字速度プロファイル', 'LiDAR', 'RANSAC'], stories: [
+    { title: 'S字速度プロファイルの速度と出力。', image: '/images/kosen-2026/S字プロファイル.png', label: 'S字速度プロファイルを用いた制御の速度・出力グラフ', visual: 'robot', fit: 'contain', wide: true, flipVertical: true, caption: '加速中に雑巾が変形し、狙いどおりに飛ばない課題がありました。S字速度プロファイルを実装し、加速度の変化をなめらかにしました。画像は速度と出力のグラフです。' },
+    { title: '発射の様子。', video: '/images/kosen-2026/launch-last-20s.mp4', poster: '/images/kosen-2026/launch-poster.jpg', label: '雑巾の発射動作', visual: 'robot', caption: '実機での発射動作。' },
+    { title: '春の課題から、自己位置推定を見直す。', image: '/images/kosen-2026/自己位置推定.png', label: 'RANSACを用いた自己位置推定の可視化', visual: 'sensor', fit: 'contain', wide: true, caption: '春ロボコンでの反省を踏まえ、RANSACを用いたシンプルな推定処理を自作。精度とリアルタイム性の両立に取り組みました。画像は自己位置推定の可視化です。' },
   ] },
   { id: 'spring-2026', cover: '/images/spring-2026/cover.jpg', year: '2026', kind: 'robot', title: '関西春ロボコン 2026', role: '制御リーダー・自律移動・タスク分配・本番操縦', result: '完全自動での競技完遂に挑戦', visual: 'navigation', tags: ['計測輪', 'LiDAR', 'DWPP', 'PP'], stories: [
     { title: '計測輪とLiDARで、自律移動。', image: '/images/spring-2026/sensors.jpg', label: '計測輪・LiDARの取り付け部分', visual: 'sensor', caption: '人間の操縦を必要としない競技完遂を目指し、完全自律移動を実装。制御リーダーとしてタスク分配を行い、本番では操縦も担当しました。' },

@@ -139,3 +139,29 @@ img{display:block;width:100%}
 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* 写真・グラフは全体が見えるように表示する。 */
+.actual-photo{background:#eef1f3}
+.full-image-link{display:block;width:100%;height:100%}
+.story-item.story-wide{grid-template-columns:minmax(0,1fr);gap:24px}
+.story-wide .actual-photo{aspect-ratio:auto}
+.story-wide .actual-photo img{height:auto;max-height:760px;object-fit:contain}
+.story-wide figcaption{max-width:760px}
+.story-video{display:block;width:100%;height:auto;max-height:680px;border-radius:3px;background:#172028}
+.story-reverse>.story-video{order:2}
+@media(max-width:580px){.story-reverse>.story-video{order:0}.story-video{max-height:75vh}}
+
+.photo.photo-portrait{aspect-ratio:13/20}
+.photo.photo-portrait img{width:100%;height:100%;object-fit:cover;object-position:center}
+.photo-flipped img{transform:scaleY(-1)}
+.project-card.featured.cover-portrait{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);align-items:center;gap:56px}
+.featured.cover-portrait .project-info{display:block;padding:0}
+.featured.cover-portrait .project-result{display:block;margin-top:18px}
+.detail-overview-portrait{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:56px;align-items:center}
+.detail-overview-portrait>.photo-portrait{width:100%;margin:0}
+.detail-overview-portrait .project-facts{grid-template-columns:1fr;gap:22px;padding:0;border:0}
+.detail-overview-portrait .project-facts>div:last-child{grid-column:auto}
+@media(max-width:800px){.project-card.featured.cover-portrait{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}}
+@media(max-width:800px){.detail-overview-portrait{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:30px}}
+@media(max-width:580px){.project-card.featured.cover-portrait{display:block}.featured.cover-portrait .project-info{padding-top:15px}.featured.cover-portrait .project-result{margin-top:9px}.detail-overview-portrait{grid-template-columns:minmax(0,1fr);gap:24px}.detail-overview-portrait>.photo-portrait{width:min(100%,400px);margin-inline:auto}}
+@media(max-width:580px){.story-wide .actual-photo{aspect-ratio:auto}}
