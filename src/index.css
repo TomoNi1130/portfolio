@@ -145,7 +145,7 @@ img{display:block;width:100%}
 .full-image-link{display:block;width:100%;height:100%}
 .story-item.story-wide{grid-template-columns:minmax(0,1fr);gap:24px}
 .story-wide .actual-photo{aspect-ratio:auto}
-.story-wide .actual-photo img{height:auto;max-height:760px;object-fit:contain}
+.story-wide .actual-photo img{width:100%;height:auto;max-height:none;object-fit:contain}
 .story-wide figcaption{max-width:760px}
 .story-video{display:block;width:100%;height:auto;max-height:680px;border-radius:3px;background:#172028}
 .story-reverse>.story-video{order:2}
