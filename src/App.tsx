@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import Intro from './intro'
 import { projects } from './projects'
 import type { Project, Visual } from './projects'
@@ -10,7 +10,8 @@ const subscribe = (callback: () => void) => {
 const snapshot = () => window.location.hash
 
 function Photo({ visual, label, image, large = false }: { visual: Visual; label: string; image?: string; large?: boolean }) {
-  if (image) return <div className={`photo actual-photo ${large ? 'photo-large' : ''}`}><img src={image} alt={label} loading={large ? 'eager' : 'lazy'} /></div>
+  const [failedImage, setFailedImage] = useState<string>()
+  if (image && image !== failedImage) return <div className={`photo actual-photo ${large ? 'photo-large' : ''}`}><img src={image} alt={label} loading={large ? 'eager' : 'lazy'} onError={() => setFailedImage(image)} /></div>
   return <div className={`photo photo-${visual} ${large ? 'photo-large' : ''}`}>
     <span className="photo-top">PHOTO PLACEHOLDER <span>写真差し替え予定</span></span>
     <svg className="photo-drawing" viewBox="0 0 500 300" fill="none" aria-hidden="true">

@@ -17,11 +17,16 @@ npm run dev
 
 現在の図はすべて写真差し替え用の仮表示です。実際の機体や測定データを表す図ではありません。
 
-1. `public/images/` に写真を置きます。
-2. `src/projects.ts` の対象プロジェクトに `cover: '/images/写真名.jpg'` を追加します。
-3. 個別の説明写真は `stories` 内の項目に `image: '/images/写真名.jpg'` を追加します。
+1. `public/images/` の活動別フォルダを開きます。
+2. 各フォルダのREADMEを参考に、指定の名前でJPG画像を置きます。
+3. ブラウザを再読み込みしてください。コードの編集は不要です。
 
-未指定の写真は仮表示のまま残ります。
+例：2026年高専ロボコンの代表写真は `public/images/kosen-2026/cover.jpg`、
+発射機構は `public/images/kosen-2026/launch.jpg` です。
+
+写真はすべて任意で、未配置の場所は仮表示のままです。
+PNG・WebPなどを使う場合は `src/projects.ts` の該当する画像パスを変更してください。
+詳しくは `public/images/README.md` を参照してください。
 
 ## 編集場所
 
