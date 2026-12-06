@@ -326,7 +326,10 @@ function Detail({ project }: { project: Project }) {
             {story.video ? (
               <video
                 className="story-video"
+                autoPlay
                 controls
+                loop
+                muted
                 playsInline
                 preload="metadata"
                 poster={story.poster}
