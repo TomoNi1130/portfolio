@@ -8,6 +8,10 @@ const subscribe = (callback: () => void) => {
   return () => window.removeEventListener("hashchange", callback);
 };
 const snapshot = () => window.location.hash;
+const resolveAsset = (path?: string) =>
+  path?.startsWith("/")
+    ? `${import.meta.env.BASE_URL}${path.slice(1)}`
+    : path;
 
 function Photo({
   visual,
@@ -31,14 +35,15 @@ function Photo({
   flipVertical?: boolean;
 }) {
   const [failedImage, setFailedImage] = useState<string>();
-  if (image && image !== failedImage) {
+  const resolvedImage = resolveAsset(image);
+  if (resolvedImage && resolvedImage !== failedImage) {
     const picture = (
       <img
-        src={image}
+        src={resolvedImage}
         alt={label}
         loading={large ? "eager" : "lazy"}
         style={{ objectFit: portrait ? "cover" : fit, objectPosition: "center" }}
-        onError={() => setFailedImage(image)}
+        onError={() => setFailedImage(resolvedImage)}
       />
     );
     return (
@@ -48,7 +53,7 @@ function Photo({
         {expandable ? (
           <a
             className="full-image-link"
-            href={image}
+            href={resolvedImage}
             target="_blank"
             rel="noreferrer"
             aria-label={`${label}を元のサイズで開く`}
@@ -336,11 +341,11 @@ function Detail({ project }: { project: Project }) {
                 muted
                 playsInline
                 preload="metadata"
-                poster={story.poster}
+                poster={resolveAsset(story.poster)}
                 aria-label={story.label}
               >
-                <source src={story.video} type="video/mp4" />
-                <a href={story.video}>発射動画を開く</a>
+                <source src={resolveAsset(story.video)} type="video/mp4" />
+                <a href={resolveAsset(story.video)}>発射動画を開く</a>
               </video>
             ) : (
               <Photo
