@@ -17,6 +17,7 @@ function Photo({
   fit = "contain",
   expandable = false,
   portrait = false,
+  natural = false,
   flipVertical = false,
 }: {
   visual: Visual;
@@ -26,6 +27,7 @@ function Photo({
   fit?: "cover" | "contain";
   expandable?: boolean;
   portrait?: boolean;
+  natural?: boolean;
   flipVertical?: boolean;
 }) {
   const [failedImage, setFailedImage] = useState<string>();
@@ -41,7 +43,7 @@ function Photo({
     );
     return (
       <div
-        className={`photo actual-photo ${large ? "photo-large" : ""} ${portrait ? "photo-portrait" : ""} ${flipVertical ? "photo-flipped" : ""}`}
+        className={`photo actual-photo ${large ? "photo-large" : ""} ${portrait ? "photo-portrait" : ""} ${natural ? "photo-natural" : ""} ${flipVertical ? "photo-flipped" : ""}`}
       >
         {expandable ? (
           <a
@@ -181,6 +183,7 @@ function Card({
             : "アプリのスクリーンショット"
         }
         large={featured}
+        fit={project.coverSquare ? "cover" : undefined}
         portrait={project.coverPortrait}
       />
       <div className="project-info">
@@ -205,7 +208,7 @@ function Home() {
           <h2>
             ロボコン活動<span>Robotics</span>
           </h2>
-          <span className="section-note">2025 — 2026</span>
+          <span className="section-note">2026</span>
         </div>
         <Card project={projects[0]} featured />
         <div className="projects-grid">
@@ -272,6 +275,7 @@ function Detail({ project }: { project: Project }) {
       }
       large
       portrait={project.coverPortrait}
+      natural={project.coverSquare}
     />
   );
   const facts = (
@@ -306,7 +310,7 @@ function Detail({ project }: { project: Project }) {
         </span>
         <h1>{project.title}</h1>
       </header>
-      {project.coverPortrait ? (
+      {project.coverPortrait || project.coverSquare ? (
         <div className="detail-overview-portrait">
           {cover}
           {facts}
