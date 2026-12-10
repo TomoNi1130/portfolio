@@ -16,6 +16,6 @@ export const projects: Project[] = [
   ] },
   { id: 'task-app', cover: '/images/task-app/カレンダー.jpg', coverPortrait: true, year: '制作中', kind: 'software', title: 'タスク管理アプリ', role: '要件定義・動作検証', result: '制作中 / 実装にAIを活用', visual: 'task', tags: ['要件定義', '動作検証', 'AIを活用した実装'], stories: [
     { title: 'タスクの一元管理', image: '/images/task-app/一覧表示.jpg', label: '制作中のタスク管理アプリの一覧表示画面', visual: 'task', fit: 'contain', caption: 'タスクの失念を減らし、メモ帳とGoogleカレンダーに分散していたタスクを一元管理するために制作しています。' },
-    { title: '要件定義と動作検証', image: '/images/task-app/requirements.jpg', label: '要件メモ・動作検証の記録', visual: 'software', caption: '要件定義と動作検証は自分で行い、実装の大部分はAIに任せています。現在も制作途中です。' },
+    { title: '要件定義と動作検証', image: '/images/task-app/開発画面.png', label: 'タスク管理アプリの開発画面', visual: 'software', fit: 'contain', caption: '要件定義と動作検証は自分で行い、実装の大部分はAIに任せています。現在も制作途中です。' },
   ] },
 ]
