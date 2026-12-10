@@ -213,7 +213,7 @@ function Home() {
           <h2>
             ロボコン活動<span>Robotics</span>
           </h2>
-          <span className="section-note">2026</span>
+          <span className="section-note">2025–2026</span>
         </div>
         <Card project={projects[0]} featured />
         <div className="projects-grid">
