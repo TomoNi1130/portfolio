@@ -42,7 +42,7 @@ function Photo({
         src={resolvedImage}
         alt={label}
         loading={large ? "eager" : "lazy"}
-        style={{ objectFit: portrait ? "cover" : fit, objectPosition: "center" }}
+        style={{ objectFit: fit, objectPosition: "center" }}
         onError={() => setFailedImage(resolvedImage)}
       />
     );
@@ -182,13 +182,15 @@ function MatchVideoLink({ project }: { project: Project }) {
 function Card({
   project,
   featured = false,
+  imageSide,
 }: {
   project: Project;
   featured?: boolean;
+  imageSide?: "left" | "right";
 }) {
   return (
     <article
-      className={`project-card ${featured ? "featured" : ""} ${project.coverPortrait ? "cover-portrait" : ""}`}
+      className={`project-card ${featured ? "featured" : ""} ${project.coverPortrait ? "cover-portrait" : ""} ${imageSide ? "project-row" : ""} ${imageSide === "right" ? "project-row-reverse" : ""}`}
     >
       <Photo
         visual={project.visual}
@@ -199,7 +201,6 @@ function Card({
             : "アプリのスクリーンショット"
         }
         large={featured}
-        fit={project.coverSquare ? "cover" : undefined}
         portrait={project.coverPortrait}
       />
       <div className="project-info">
@@ -223,6 +224,8 @@ function Card({
   );
 }
 function Home() {
+  const roboticsProjects = projects.filter((p) => p.kind === "robot");
+  const softwareProjects = projects.filter((p) => p.kind === "software");
   return (
     <main id="main">
       <Intro />
@@ -233,14 +236,10 @@ function Home() {
           </h2>
           <span className="section-note">2025–2026</span>
         </div>
-        <Card project={projects[0]} featured />
-        <div className="projects-grid">
-          {projects
-            .filter((p) => p.kind === "robot")
-            .slice(1)
-            .map((p) => (
-              <Card key={p.id} project={p} />
-            ))}
+        <div className="projects-list">
+          {roboticsProjects.map((p, i) => (
+            <Card key={p.id} project={p} featured={i === 0} imageSide={i % 2 ? "right" : "left"} />
+          ))}
         </div>
       </section>
       <section id="software" className="works-section">
@@ -249,12 +248,10 @@ function Home() {
             開発ツール・アプリ<span>Software</span>
           </h2>
         </div>
-        <div className="projects-grid">
-          {projects
-            .filter((p) => p.kind === "software")
-            .map((p) => (
-              <Card key={p.id} project={p} />
-            ))}
+        <div className="projects-list">
+          {softwareProjects.map((p, i) => (
+            <Card key={p.id} project={p} imageSide={(i + roboticsProjects.length) % 2 ? "right" : "left"} />
+          ))}
         </div>
       </section>
       <section id="about" className="about-section">
@@ -287,6 +284,7 @@ function Home() {
   );
 }
 function Detail({ project }: { project: Project }) {
+  const alternatingDetails = project.id === "spring-2026" || project.id === "task-app";
   const cover = (
     <Photo
       visual={project.visual}
@@ -323,7 +321,7 @@ function Detail({ project }: { project: Project }) {
     </dl>
   );
   return (
-    <main id="main" className="detail-page">
+    <main id="main" className={`detail-page ${alternatingDetails ? "detail-alternating" : ""}`}>
       <a
         href={project.kind === "robot" ? "#robotics" : "#software"}
         className="back-link"
@@ -350,7 +348,7 @@ function Detail({ project }: { project: Project }) {
       <div className="photo-story">
         {project.stories.map((story, i) => (
           <figure
-            className={`story-item ${story.wide ? "story-wide" : i % 2 ? "story-reverse" : ""}`}
+            className={`story-item ${story.wide ? "story-wide" : (i + (alternatingDetails ? 1 : 0)) % 2 ? "story-reverse" : ""}`}
             key={story.title}
           >
             {story.video ? (

@@ -12,7 +12,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:7px}
 h1,h2,h3,p,figure{margin:0}
 img{display:block;width:100%}
 .site-shell{width:min(1120px,calc(100% - 96px));margin:0 auto}
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:35px 0 28px;border-bottom:1px solid #e6e9eb}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:35px 0 28px;border-bottom:1px solid #e6e9eb}
 .wordmark{font-size:24px;font-weight:650;letter-spacing:.07em}
 .wordmark span{margin-left:15px;font-size:12px;font-weight:400;letter-spacing:.04em;color:var(--muted)}
 .site-header nav{display:flex;align-items:center;gap:30px;font-size:14px}
@@ -29,7 +29,7 @@ img{display:block;width:100%}
 .section-heading h2{display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:19px;font-weight:550;letter-spacing:.04em}
 .section-heading h2 span{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:.04em}
 .section-note{font-size:12px;color:var(--muted);letter-spacing:.06em}
-.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 32px}
+.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px;align-items:start}
 .project-card{position:relative;display:block;min-width:0}
 .project-detail-link::after{content:"";position:absolute;inset:0;border-radius:3px}
 .project-detail-link:focus-visible{outline:none}
@@ -53,7 +53,7 @@ img{display:block;width:100%}
 .photo-bottom{position:absolute;left:23px;right:23px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#4d626e;font-size:12px}
 .photo-mark{font-size:20px;font-weight:300}
 .actual-photo::before{display:none}
-.actual-photo img{height:100%;object-fit:cover}
+.actual-photo img{height:auto;object-fit:contain}
 .project-card:hover .photo-drawing{transform:scale(1.035)}
 .project-card:hover .photo{filter:brightness(.98)}
 .project-info{display:flex;justify-content:space-between;gap:20px;padding:19px 0 0}
@@ -79,8 +79,8 @@ img{display:block;width:100%}
 .project-facts dt{font-size:12px;color:var(--muted);margin-bottom:7px}
 .project-facts dd{margin:0;font-size:14px;line-height:1.9}
 .photo-story{padding:80px 0 60px;display:grid;gap:75px}
-.story-item{display:grid;grid-template-columns:1.15fr 1fr;gap:52px;align-items:center}
-.story-reverse{grid-template-columns:1fr 1.15fr}
+.story-item{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:52px;align-items:center}
+.story-reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 .story-reverse>.photo{order:2}
 .story-item h2{font-size:21px;line-height:1.8;font-weight:550;margin:0 0 18px;letter-spacing:.025em}
 .story-item p{font-size:16px;line-height:2.1;color:#5b6872}
@@ -147,12 +147,12 @@ img{display:block;width:100%}
 }
 
 /* 写真・グラフは全体が見えるように表示する。 */
-.actual-photo{background:#eef1f3}
+.actual-photo{aspect-ratio:auto;background:transparent;align-self:start}
 .photo.photo-natural{aspect-ratio:auto}
 .photo.photo-natural img{width:100%;height:auto}
 .photo-story .actual-photo{aspect-ratio:auto}
 .photo-story .actual-photo img{width:100%;height:auto}
-.full-image-link{display:block;width:100%;height:100%}
+.full-image-link{display:block;width:100%;height:auto}
 .story-item.story-wide{grid-template-columns:minmax(0,1fr);gap:24px}
 .story-wide .actual-photo{aspect-ratio:auto}
 .story-wide .actual-photo img{width:100%;height:auto;max-height:none;object-fit:contain}
@@ -161,17 +161,39 @@ img{display:block;width:100%}
 .story-reverse>.story-video{order:2}
 @media(max-width:580px){.story-reverse>.story-video{order:0}.story-video{max-height:75vh}}
 
-.photo.photo-portrait{aspect-ratio:13/20}
-.photo.photo-portrait img{width:100%;height:100%;object-fit:cover;object-position:center}
+.photo.photo-portrait{aspect-ratio:auto}
+.photo.photo-portrait img{width:100%;height:auto;object-fit:contain;object-position:center}
 .photo-flipped img{transform:scaleY(-1)}
-.project-card.featured.cover-portrait{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);align-items:center;gap:56px}
-.featured.cover-portrait .project-info{display:block;padding:0}
-.featured.cover-portrait .project-result{display:block;margin-top:18px}
 .detail-overview-portrait{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:56px;align-items:center}
 .detail-overview-portrait>.photo-portrait,.detail-overview-portrait>.photo-natural{width:100%;margin:0}
 .detail-overview-portrait .project-facts{grid-template-columns:1fr;gap:22px;padding:0;border:0}
 .detail-overview-portrait .project-facts>div:last-child{grid-column:auto}
-@media(max-width:800px){.project-card.featured.cover-portrait{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}}
 @media(max-width:800px){.detail-overview-portrait{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:30px}}
-@media(max-width:580px){.project-card.featured.cover-portrait{display:block}.featured.cover-portrait .project-info{padding-top:15px}.featured.cover-portrait .project-result{margin-top:9px}.detail-overview-portrait{grid-template-columns:minmax(0,1fr);gap:24px}.detail-overview-portrait>.photo-portrait,.detail-overview-portrait>.photo-natural{width:min(100%,400px);margin-inline:auto}}
+@media(max-width:580px){.detail-overview-portrait{grid-template-columns:minmax(0,1fr);gap:24px}.detail-overview-portrait>.photo-portrait,.detail-overview-portrait>.photo-natural{width:min(100%,400px);margin-inline:auto}}
 @media(max-width:580px){.story-wide .actual-photo,.photo-story .actual-photo{aspect-ratio:auto}}
+
+/* 画像そのものの大きさに枠を合わせ、説明が短い場合も行が縦に伸びすぎないようにする。 */
+.projects-list{display:grid;gap:40px}
+.project-card.project-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(12px,3vw,40px);margin:0}
+.project-row>.photo{grid-column:1;grid-row:1;width:auto;max-width:100%;align-self:center;justify-self:start}
+.project-row>.actual-photo img{width:auto;height:auto;max-width:100%;max-height:480px}
+#robotics .project-row.cover-portrait>.actual-photo img{max-height:560px}
+.project-row>.project-info{grid-column:2;grid-row:1;min-width:0;display:block;padding:0}
+.project-row-reverse>.photo{grid-column:2;justify-self:end}
+.project-row-reverse>.project-info{grid-column:1}
+.project-row .project-info h3{font-size:clamp(16px,2.2vw,24px)}
+.project-row .project-info p{font-size:clamp(12px,1.4vw,14px)}
+.project-row .project-result{display:block;margin-top:16px;white-space:normal}
+/* 詳細も代表画像から数えて左・右・左と並べ、各側の外端を揃える。 */
+.detail-alternating .detail-overview-portrait,.detail-alternating .story-item{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(12px,3vw,40px)}
+.detail-alternating .detail-overview-portrait>.photo,.detail-alternating .story-item>.photo{grid-column:1;grid-row:1;width:auto;max-width:100%;margin:0;align-self:center;justify-self:start}
+.detail-alternating .detail-overview-portrait .actual-photo img,.detail-alternating .photo-story .actual-photo img{width:auto;height:auto;max-width:100%;max-height:560px}
+.detail-alternating .project-facts,.detail-alternating figcaption{grid-column:2;grid-row:1;min-width:0}
+.detail-alternating .story-reverse>.photo{grid-column:2;justify-self:end;order:0}
+.detail-alternating .story-reverse>figcaption{grid-column:1}
+.detail-alternating .story-item>.photo:not(.actual-photo){width:100%}
+.detail-alternating .photo:not(.actual-photo) .photo-top,.detail-alternating .photo:not(.actual-photo) .photo-bottom{display:none}
+.detail-alternating .story-item h2{font-size:clamp(16px,2vw,21px)}
+.detail-alternating .story-item p{font-size:clamp(12px,1.4vw,16px)}
+.detail-alternating .project-facts dd{font-size:clamp(12px,1.3vw,14px)}
+.detail-alternating .photo-story{padding:48px 0;gap:40px}

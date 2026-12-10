@@ -14,8 +14,8 @@ export const projects: Project[] = [
   { id: 'kosen-2025', cover: '/images/kosen-2025/ロボ.jpg', coverPortrait: true, year: '2025', kind: 'robot', title: '高専ロボコン 2025', role: 'LiDARを用いた自動位置調節機能の実装', result: '自動位置調節機能を制作', visual: 'sensor', tags: ['LiDAR'], stories: [
     { title: 'LiDARによる自動位置調節', image: '/images/kosen-2025/ブロック判定.png', label: 'LiDARを用いたブロック判定の可視化画面', visual: 'navigation', fit: 'contain', wide: true, caption: 'LiDARを用いた自動位置調節機能を制作しました。画像はブロック判定の可視化画面です。' },
   ] },
-  { id: 'task-app', cover: '/images/task-app/cover.jpg', year: '制作中', kind: 'software', title: 'タスク管理アプリ', role: '要件定義・動作検証', result: '制作中 / 実装にAIを活用', visual: 'task', tags: ['要件定義', '動作検証', 'AIを活用した実装'], stories: [
-    { title: 'タスクの一元管理', image: '/images/task-app/tasks.jpg', label: '制作中のタスク管理画面', visual: 'task', caption: 'タスクの失念を減らし、メモ帳とGoogleカレンダーに分散していたタスクを一元管理するために制作しています。' },
+  { id: 'task-app', cover: '/images/task-app/カレンダー.jpg', coverPortrait: true, year: '制作中', kind: 'software', title: 'タスク管理アプリ', role: '要件定義・動作検証', result: '制作中 / 実装にAIを活用', visual: 'task', tags: ['要件定義', '動作検証', 'AIを活用した実装'], stories: [
+    { title: 'タスクの一元管理', image: '/images/task-app/一覧表示.jpg', label: '制作中のタスク管理アプリの一覧表示画面', visual: 'task', fit: 'contain', caption: 'タスクの失念を減らし、メモ帳とGoogleカレンダーに分散していたタスクを一元管理するために制作しています。' },
     { title: '要件定義と動作検証', image: '/images/task-app/requirements.jpg', label: '要件メモ・動作検証の記録', visual: 'software', caption: '要件定義と動作検証は自分で行い、実装の大部分はAIに任せています。現在も制作途中です。' },
   ] },
 ]
