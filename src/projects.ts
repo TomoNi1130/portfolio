@@ -1,9 +1,9 @@
 export type Visual = 'robot' | 'navigation' | 'sensor' | 'software' | 'task'
 type Story = { title: string; caption: string; label: string; visual: Visual; image?: string; video?: string; poster?: string; wide?: boolean; fit?: 'cover' | 'contain'; flipVertical?: boolean }
-export type Project = { id: string; year: string; kind: 'robot' | 'software'; title: string; role: string; result: string; visual: Visual; cover?: string; coverPortrait?: boolean; coverSquare?: boolean; tags: string[]; stories: Story[]; link?: string }
+export type Project = { id: string; year: string; kind: 'robot' | 'software'; title: string; role: string; result: string; matchVideo?: string; visual: Visual; cover?: string; coverPortrait?: boolean; coverSquare?: boolean; tags: string[]; stories: Story[]; link?: string }
 // 写真の置き場所とファイル名は public/images/README.md を参照。
 export const projects: Project[] = [
-  { id: 'kosen-2026', cover: '/images/kosen-2026/2026ロボット.jpg', coverPortrait: true, year: '2026', kind: 'robot', title: '高専ロボコン 2026', role: '発射機構の制御・スタートゾーンへの自動帰還', result: '全国大会優勝 🏆', visual: 'robot', tags: ['S字速度プロファイル', 'FSM', 'LiDAR', 'RANSAC'], stories: [
+  { id: 'kosen-2026', cover: '/images/kosen-2026/2026ロボット.jpg', coverPortrait: true, year: '2026', kind: 'robot', title: '高専ロボコン 2026', role: '発射機構の制御・スタートゾーンへの自動帰還', result: '全国大会優勝 🏆', matchVideo: 'https://www.youtube.com/watch?v=J0I6bx4I2IE&t=19291s', visual: 'robot', tags: ['S字速度プロファイル', 'FSM', 'LiDAR', 'RANSAC'], stories: [
     { title: 'S字速度プロファイル', image: '/images/kosen-2026/S字プロファイル.png', label: 'S字速度プロファイルを用いた制御の速度・出力グラフ', visual: 'robot', fit: 'contain', wide: true, flipVertical: true, caption: '加速中に雑巾が変形し、狙いどおりに飛ばない課題がありました。S字速度プロファイルを実装し、加速度の変化をなめらかにしました。画像は速度と出力のグラフです。' },
     { title: '雑巾発射機構', video: '/images/kosen-2026/launch-last-20s.mp4', poster: '/images/kosen-2026/launch-poster.jpg', label: '雑巾の発射動作', visual: 'robot', caption: '実機での発射動作。連続発射のための非同期制御にFSM（有限状態機械）を導入しました。状態遷移と遷移条件を明確にし、機構同士の干渉や想定外の挙動を設計段階で防ぎました。' },
     { title: 'RANSACによる自己位置推定', image: '/images/kosen-2026/自己位置推定.png', label: 'RANSACを用いた自己位置推定の可視化', visual: 'sensor', fit: 'contain', wide: true, caption: '春ロボコンでの反省を踏まえ、RANSACを用いたシンプルな推定処理を自作。精度とリアルタイム性の両立に取り組みました。画像は自己位置推定の可視化です。' },

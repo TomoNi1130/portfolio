@@ -167,6 +167,18 @@ function Photo({
     </div>
   );
 }
+function MatchVideoLink({ project }: { project: Project }) {
+  return project.matchVideo ? (
+    <a
+      className="match-video-link"
+      href={project.matchVideo}
+      target="_blank"
+      rel="noreferrer"
+    >
+      試合動画
+    </a>
+  ) : null;
+}
 function Card({
   project,
   featured = false,
@@ -175,9 +187,8 @@ function Card({
   featured?: boolean;
 }) {
   return (
-    <a
+    <article
       className={`project-card ${featured ? "featured" : ""} ${project.coverPortrait ? "cover-portrait" : ""}`}
-      href={`#/projects/${project.id}`}
     >
       <Photo
         visual={project.visual}
@@ -196,12 +207,19 @@ function Card({
           <span className="project-year">
             {project.year} / {project.kind === "robot" ? "ROBOCON" : "SOFTWARE"}
           </span>
-          <h3>{project.title}</h3>
+          <h3>
+            <a className="project-detail-link" href={`#/projects/${project.id}`}>
+              {project.title}
+            </a>
+          </h3>
           <p>{project.role}</p>
         </div>
-        <span className="project-result">{project.result}</span>
+        <div className="project-outcome">
+          <span className="project-result">{project.result}</span>
+          <MatchVideoLink project={project} />
+        </div>
       </div>
-    </a>
+    </article>
   );
 }
 function Home() {
@@ -293,7 +311,10 @@ function Detail({ project }: { project: Project }) {
         <dt>
           {project.kind === "robot" ? "チームの大会結果・取り組み" : "状態"}
         </dt>
-        <dd>{project.result}</dd>
+        <dd>
+          {project.result}
+          <MatchVideoLink project={project} />
+        </dd>
       </div>
       <div>
         <dt>技術・手法</dt>
